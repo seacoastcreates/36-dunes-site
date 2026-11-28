@@ -17,10 +17,20 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Building MoodLens: a mood journal that reads between the lines",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-09-26",
   mainEntityOfPage: "https://36dunes.com/blog/building-moodlens",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building MoodLens: a mood journal that reads between the lines", item: "https://36dunes.com/blog/building-moodlens" },
+  ],
 };
 
 export default function BuildingMoodLensPost() {
@@ -28,7 +38,7 @@ export default function BuildingMoodLensPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

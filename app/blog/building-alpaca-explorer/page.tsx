@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building Alpaca Explorer: AI Market Research Chat — 36 Dunes",
   description:
-    "A chat interface over live Alpaca market data, with Claude running a read-only tool-use loop instead of a wall of tickers. The architecture, the \"unusual options activity\" heuristic, and what I'd build next.",
+    "A chat interface over live Alpaca market data, with Claude running a read-only tool-use loop. The architecture, the options heuristic, and what's next.",
   alternates: { canonical: "/blog/building-alpaca-explorer" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Building Alpaca Explorer: Asking the Market a Question Instead of Reading a Dashboard",
   image: "https://36dunes.com/blog/building-alpaca-explorer/hero.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-10-04",
   mainEntityOfPage: "https://36dunes.com/blog/building-alpaca-explorer",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building Alpaca Explorer: Asking the Market a Question Instead of Reading a Dashboard", item: "https://36dunes.com/blog/building-alpaca-explorer" },
+  ],
 };
 
 export default function BuildingAlpacaExplorerPost() {
@@ -29,7 +39,7 @@ export default function BuildingAlpacaExplorerPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

@@ -20,7 +20,7 @@ export const industries: Industry[] = [
     slug: "dock-and-marine",
     metaTitle: "Sales Leads for Dock & Marine Dealers in NH, Maine & MA — 36 Dunes",
     metaDescription:
-      "A ranked list of the marinas, yacht clubs, camps, lake associations and waterfront resorts in your territory that buy docks, with a contact and a reason to call each one. First 10 leads free.",
+      "A ranked list of the marinas, yacht clubs, camps and lake associations in your territory that buy docks, each with a contact. First 10 leads free.",
     eyebrow: "PROSPECT LISTS · DOCK & MARINE DEALERS",
     h1: "Every marina, camp and lake association worth calling, ranked.",
     lede:
@@ -51,7 +51,7 @@ export const industries: Industry[] = [
     slug: "electronic-components",
     metaTitle: "Sales Leads for Electronic Component Brokers in New England — 36 Dunes",
     metaDescription:
-      "A ranked list of the contract manufacturers, board and cable assemblers and OEMs in your territory that need shortage and obsolete parts, with a contact and a reason to call. First 10 leads free.",
+      "A ranked list of the contract manufacturers, assemblers and OEMs in your territory that need shortage and obsolete parts. First 10 leads free.",
     eyebrow: "PROSPECT LISTS · ELECTRONIC COMPONENT BROKERS",
     h1: "The manufacturers in your region that need hard-to-find parts.",
     lede:

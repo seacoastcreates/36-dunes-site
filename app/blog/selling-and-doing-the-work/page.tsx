@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Selling the Work and Doing the Work: Notes From a One-Person Shop — 36 Dunes",
   description:
-    "When you’re the one who sells and the one who delivers, the two jobs fight each other. Why selling keeps losing, and the small habits that keep it from slipping.",
+    "When you’re the one who sells and the one who delivers, the two jobs fight each other. Why selling keeps losing, and the habits that keep it alive.",
   alternates: { canonical: "/blog/selling-and-doing-the-work" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Selling the Work and Doing the Work: Notes From a One-Person Shop",
   image: "https://36dunes.com/blog/selling-and-doing-the-work/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-11-16",
   mainEntityOfPage: "https://36dunes.com/blog/selling-and-doing-the-work",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Selling the Work and Doing the Work: Notes From a One-Person Shop", item: "https://36dunes.com/blog/selling-and-doing-the-work" },
+  ],
 };
 
 export default function SellingAndDoingTheWorkPost() {
@@ -29,7 +39,7 @@ export default function SellingAndDoingTheWorkPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

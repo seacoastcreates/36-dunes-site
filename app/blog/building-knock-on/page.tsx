@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building Knock-On: A Puzzle Game My Kids Have to Think Through — 36 Dunes",
   description:
-    "My kids were playing mindless games on an old computer of mine, so I built them a chain-reaction physics puzzle inspired by a 1990s classic. Fifty puzzles, a parts drawer, and a Run button.",
+    "My kids were playing mindless games, so I built them a chain-reaction physics puzzle inspired by a 1990s classic. Fifty puzzles and a Run button.",
   alternates: { canonical: "/blog/building-knock-on" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Building Knock-On: A Puzzle Game My Kids Have to Think Through",
   image: "https://36dunes.com/blog/building-knock-on/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-11-23",
   mainEntityOfPage: "https://36dunes.com/blog/building-knock-on",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building Knock-On: A Puzzle Game My Kids Have to Think Through", item: "https://36dunes.com/blog/building-knock-on" },
+  ],
 };
 
 export default function BuildingKnockOnPost() {
@@ -29,7 +39,7 @@ export default function BuildingKnockOnPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

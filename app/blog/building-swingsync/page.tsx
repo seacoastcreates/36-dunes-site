@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building SwingSync: Comparing Two Golf Swings — 36 Dunes",
   description:
-    "An iPhone app for studying two golf swings side by side — synced by phase, not by the clock, with a local pose-estimation backend that refuses to guess timing markers more often than it offers one.",
+    "An iPhone app for comparing two golf swings side by side, synced by phase rather than the clock, with a pose-estimation backend that refuses to guess.",
   alternates: { canonical: "/blog/building-swingsync" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Building SwingSync: Comparing Two Golf Swings That Don't Run at the Same Speed",
   image: "https://36dunes.com/blog/building-swingsync/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-10-19",
   mainEntityOfPage: "https://36dunes.com/blog/building-swingsync",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building SwingSync: Comparing Two Golf Swings That Don't Run at the Same Speed", item: "https://36dunes.com/blog/building-swingsync" },
+  ],
 };
 
 export default function BuildingSwingSyncPost() {
@@ -29,7 +39,7 @@ export default function BuildingSwingSyncPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

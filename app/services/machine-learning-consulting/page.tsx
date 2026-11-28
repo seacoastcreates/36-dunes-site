@@ -7,7 +7,7 @@ import ServiceArt from "../../components/ServiceArt";
 export const metadata: Metadata = {
   title: "Machine Learning Consulting — 36 Dunes",
   description:
-    "Independent machine learning consulting for businesses deciding what to build, buy, or skip entirely. A technical assessment before you commit budget — from a working engineer, not a sales deck.",
+    "Independent machine learning consulting for businesses deciding what to build, buy, or skip. A technical assessment from a working engineer.",
   alternates: { canonical: "/services/machine-learning-consulting" },
 };
 
@@ -21,12 +21,22 @@ const jsonLd = {
     "Independent machine learning consulting: technical audits, feasibility assessments, and build/buy/skip recommendations for businesses evaluating AI investment.",
 };
 
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://36dunes.com/services" },
+    { "@type": "ListItem", position: 3, name: "Machine Learning Consulting", item: "https://36dunes.com/services/machine-learning-consulting" },
+  ],
+};
+
 export default function MachineLearningConsultingPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

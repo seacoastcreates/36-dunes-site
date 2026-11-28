@@ -8,7 +8,7 @@ import PostLeadOffers from "../../components/PostLeadOffers";
 export const metadata: Metadata = {
   title: "Where Small Businesses Should (and Shouldn't) Use AI — 36 Dunes",
   description:
-    "AI pays off where you have a pile of messy text or a decision repeated hundreds of times — and it wastes money everywhere else. A three-question test, with real examples from a dealer-network build.",
+    "AI pays off where you have a pile of messy text or a decision repeated hundreds of times, and wastes money elsewhere. A three-question test.",
   alternates: { canonical: "/blog/where-ai-pays-off" },
 };
 
@@ -17,10 +17,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Where Small Businesses Should (and Shouldn't) Use AI",
   image: "https://36dunes.com/blog/where-ai-pays-off/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-10-24",
   mainEntityOfPage: "https://36dunes.com/blog/where-ai-pays-off",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Where Small Businesses Should (and Shouldn't) Use AI", item: "https://36dunes.com/blog/where-ai-pays-off" },
+  ],
 };
 
 export default function WhereAiPaysOffPost() {
@@ -28,7 +38,7 @@ export default function WhereAiPaysOffPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

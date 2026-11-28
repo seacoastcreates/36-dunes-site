@@ -8,7 +8,7 @@ import { services } from "../../lib/services";
 export const metadata: Metadata = {
   title: "Services — 36 Dunes",
   description:
-    "Machine learning consulting, custom AI development, AI automation, and MLOps consulting — from a founder-led studio that builds the software underneath the model too.",
+    "Machine learning consulting, custom AI development, AI automation, and MLOps consulting from a founder-led studio that builds the software too.",
   alternates: { canonical: "/services" },
 };
 

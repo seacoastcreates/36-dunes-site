@@ -8,7 +8,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "PhotoNester Case Study — On-Device ML App Development | 36 Dunes",
   description:
-    "How PhotoNester sorts a million photos entirely on-device: CLIP embeddings converted to Core ML, unsupervised k-means clustering, and the Core ML consulting lessons from an App Store rejection.",
+    "How PhotoNester sorts a million photos on-device: CLIP embeddings in Core ML, k-means clustering, and Core ML lessons from an App Store rejection.",
   alternates: { canonical: "/work/photonester" },
 };
 
@@ -18,8 +18,8 @@ const jsonLd = {
   headline: "PhotoNester: sorting a million photos without a single upload",
   description:
     "An on-device ML app development case study covering CLIP-to-Core-ML conversion, unsupervised clustering, and production debugging.",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-06-01",
   mainEntityOfPage: "https://36dunes.com/work/photonester",
 };

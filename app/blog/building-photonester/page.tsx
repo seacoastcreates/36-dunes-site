@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building PhotoNester: On-Device Photo Sorting — 36 Dunes",
   description:
-    "How PhotoNester sorts an entire camera roll into Travel, Pets, Food, and more, entirely on-device — CLIP converted to Core ML, unsupervised clustering, and the App Store bug that almost shipped broken.",
+    "How PhotoNester sorts a camera roll entirely on-device: CLIP converted to Core ML, unsupervised clustering, and the bug that almost shipped broken.",
   alternates: { canonical: "/blog/building-photonester" },
 };
 
@@ -17,10 +17,20 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Building PhotoNester: Teaching an iPhone to Organize a Million Memories",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-09-16",
   mainEntityOfPage: "https://36dunes.com/blog/building-photonester",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building PhotoNester: Teaching an iPhone to Organize a Million Memories", item: "https://36dunes.com/blog/building-photonester" },
+  ],
 };
 
 export default function BuildingPhotoNesterPost() {
@@ -28,7 +38,7 @@ export default function BuildingPhotoNesterPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

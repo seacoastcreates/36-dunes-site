@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Your Best Leads Might Already Be Public Record — 36 Dunes",
   description:
-    "A prospect list for a manufacturer that sells into school construction, built from free state construction records and about $2 of AI. Why timing beats a bigger list, who actually makes the decision, and the stale-record mistake to avoid.",
+    "A prospect list for a school-construction supplier, built from free state records and about $2 of AI. Why timing beats a bigger list.",
   alternates: { canonical: "/blog/leads-from-public-records" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Your Best Leads Might Already Be Public Record",
   image: "https://36dunes.com/blog/leads-from-public-records/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-11-20",
   mainEntityOfPage: "https://36dunes.com/blog/leads-from-public-records",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Your Best Leads Might Already Be Public Record", item: "https://36dunes.com/blog/leads-from-public-records" },
+  ],
 };
 
 export default function LeadsFromPublicRecordsPost() {
@@ -29,7 +39,7 @@ export default function LeadsFromPublicRecordsPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

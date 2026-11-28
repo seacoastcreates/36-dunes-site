@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Why Most “Add AI” Pitches Fail (and What a Good Scoped MVP Looks Like) — 36 Dunes",
   description:
-    "“You need to add AI” is a pitch, not a plan. Five reasons those pitches fail, what a well-scoped first build looks like instead, and a five-question test to run before spending anything.",
+    "“You need to add AI” is a pitch, not a plan. Why those pitches fail, what a well-scoped first build looks like, and a five-question test.",
   alternates: { canonical: "/blog/scoped-ai-mvp" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Why Most “Add AI” Pitches Fail (and What a Good Scoped MVP Looks Like)",
   image: "https://36dunes.com/blog/scoped-ai-mvp/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-11-02",
   mainEntityOfPage: "https://36dunes.com/blog/scoped-ai-mvp",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Why Most “Add AI” Pitches Fail (and What a Good Scoped MVP Looks Like)", item: "https://36dunes.com/blog/scoped-ai-mvp" },
+  ],
 };
 
 export default function ScopedAiMvpPost() {
@@ -29,7 +39,7 @@ export default function ScopedAiMvpPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

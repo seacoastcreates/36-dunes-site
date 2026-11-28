@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building Rulebook Trader: Where the Rules Decide and AI Just Reviews — 36 Dunes",
   description:
-    "A paper-trading side project built for fun, for testing strategies, and for trying tools. Deterministic rules make every call, a cheap AI reviewer can only veto, and every decision gets logged. The pattern travels well beyond trading.",
+    "A paper-trading side project where deterministic rules make every call, a cheap AI reviewer can only veto, and every decision gets logged.",
   alternates: { canonical: "/blog/building-rulebook-trader" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Building Rulebook Trader: Where the Rules Decide and AI Just Reviews",
   image: "https://36dunes.com/blog/building-rulebook-trader/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-10-28",
   mainEntityOfPage: "https://36dunes.com/blog/building-rulebook-trader",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building Rulebook Trader: Where the Rules Decide and AI Just Reviews", item: "https://36dunes.com/blog/building-rulebook-trader" },
+  ],
 };
 
 export default function BuildingRulebookTraderPost() {
@@ -29,7 +39,7 @@ export default function BuildingRulebookTraderPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

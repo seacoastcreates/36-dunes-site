@@ -8,7 +8,7 @@ import CallListForm from "../../components/CallListForm";
 export const metadata: Metadata = {
   title: "Call List: Researched, Ranked Sales Prospects — 36 Dunes",
   description:
-    "When a pipeline dries up, the usual fix is a bigger list. The real fix is a better one — researched, ranked, and built so a rep can start dialing instead of researching.",
+    "When a pipeline dries up, the usual fix is a bigger list. The real fix is a better one: researched, ranked, and ready for a rep to start dialing.",
   alternates: { canonical: "/work/call-list" },
 };
 
@@ -18,8 +18,8 @@ const jsonLd = {
   headline: "Call List: a researched, ranked prospect list built for reps, not for a database import",
   description:
     "A case study on building researched, ranked, call-ready prospect lists — the deliverable shape, shown with illustrative data, not a real client's.",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-10-09",
   mainEntityOfPage: "https://36dunes.com/work/call-list",
 };
@@ -141,6 +141,11 @@ export default function CallListCaseStudy() {
               past that shows its rank, its tier, and what&apos;s available
               on it, with the specifics held back until it&apos;s actually
               yours.
+            </p>
+            <p>
+              The list also comes as a dashboard:{" "}
+              <Link href="/products">Prospect Radar</Link> gives your team a
+              call brief for every lead and a shared log of every call.
             </p>
 
             <figure>

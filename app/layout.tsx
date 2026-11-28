@@ -36,9 +36,9 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteTitle = "36 Dunes — Researched Sales Prospect Lists & Custom AI | 36 Dunes";
+const siteTitle = "36 Dunes — Researched Sales Prospect Lists & Custom AI";
 const siteDescription =
-  "Ranked, researched lists of the businesses in your territory worth calling, each with a direct contact and a reason to call. First 10 leads free. Plus custom AI and software from a York, Maine engineer.";
+  "Ranked lists of the businesses in your territory worth calling, each with a contact and a reason to call. First 10 free. Plus custom AI from York, Maine.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://36dunes.com"),
@@ -92,9 +92,17 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://36dunes.com/#organization",
   name: "36 Dunes",
   description: siteDescription,
   url: "https://36dunes.com",
+  logo: "https://36dunes.com/icon.png",
+  image: "https://36dunes.com/opengraph-image",
+  sameAs: [
+    "https://www.linkedin.com/company/36-dunes/",
+    "https://www.instagram.com/36dunes/",
+    "https://x.com/36Dunes",
+  ],
   email: "kirby@36dunes.com",
   telephone: "+1-857-209-4404",
   founder: { "@type": "Person", name: "Kirby Robinson" },

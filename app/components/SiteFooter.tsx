@@ -6,6 +6,7 @@ export default function SiteFooter() {
       <nav className="wrap footer-nav" aria-label="Footer">
         <div className="footer-col">
           <div className="footer-col-head">36 Dunes</div>
+          <a href="/products">Products</a>
           <a href="/services">Services</a>
           <Link href="/#work">Work</Link>
           <a href="/blog">Blog</a>

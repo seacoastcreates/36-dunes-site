@@ -8,7 +8,7 @@ import PostLeadOffers from "../../components/PostLeadOffers";
 export const metadata: Metadata = {
   title: "What a 4.16-Star Average Doesn't Tell You — 36 Dunes",
   description:
-    "Building a review-intelligence prototype for a multi-line hospitality business: sentiment scoring, zero-shot aspect classification, and what 1,531 real reviews revealed once broken out by business line.",
+    "A review-intelligence prototype for a hospitality business: sentiment scoring, aspect classification, and what 1,531 real reviews revealed.",
   alternates: { canonical: "/blog/review-intelligence-prototype" },
 };
 
@@ -16,10 +16,20 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "What a 4.16-Star Average Doesn't Tell You",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-09-18",
   mainEntityOfPage: "https://36dunes.com/blog/review-intelligence-prototype",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "What a 4.16-Star Average Doesn't Tell You", item: "https://36dunes.com/blog/review-intelligence-prototype" },
+  ],
 };
 
 type Aspect = { aspect: string; mentions: number; negRate: number };
@@ -121,7 +131,7 @@ export default function ReviewIntelligencePost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

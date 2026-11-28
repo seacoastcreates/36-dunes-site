@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building Hearth Index: ZIP-Level Price Forecasts — 36 Dunes",
   description:
-    "A one-day feasibility spike that forecasts home values for 894 metros and 26,268 ZIP codes, backtested against nine years of real outcomes. The two-part model, the ablation discipline, and the bugs it caught along the way.",
+    "A one-day spike forecasting home values for 894 metros and 26,268 ZIP codes, backtested against nine years of outcomes. The model and the bugs it caught.",
   alternates: { canonical: "/blog/building-hearth-index" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Building Hearth Index: Forecasting Home Prices for Every ZIP Code, Not Just the Metro",
   image: "https://36dunes.com/blog/building-hearth-index/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-10-09",
   mainEntityOfPage: "https://36dunes.com/blog/building-hearth-index",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building Hearth Index: Forecasting Home Prices for Every ZIP Code, Not Just the Metro", item: "https://36dunes.com/blog/building-hearth-index" },
+  ],
 };
 
 export default function BuildingHearthIndexPost() {
@@ -29,7 +39,7 @@ export default function BuildingHearthIndexPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

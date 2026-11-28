@@ -9,7 +9,7 @@ import FlowDiagram from "../../components/FlowDiagram";
 export const metadata: Metadata = {
   title: "Building a Support Assistant That Knows When to Say “I Don’t Know” — 36 Dunes",
   description:
-    "A prototype support assistant for a small manufacturer that answers only from the company’s own FAQ, policies, and instructions, shows its sources, and hands anything it can’t answer to a person.",
+    "A prototype support assistant that answers only from a company’s own FAQ and policies, shows its sources, and hands off what it can’t answer.",
   alternates: { canonical: "/blog/building-support-assistant" },
 };
 
@@ -18,10 +18,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Building a Support Assistant That Knows When to Say “I Don’t Know”",
   image: "https://36dunes.com/blog/building-support-assistant/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-11-09",
   mainEntityOfPage: "https://36dunes.com/blog/building-support-assistant",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Building a Support Assistant That Knows When to Say “I Don’t Know”", item: "https://36dunes.com/blog/building-support-assistant" },
+  ],
 };
 
 export default function BuildingSupportAssistantPost() {
@@ -29,7 +39,7 @@ export default function BuildingSupportAssistantPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

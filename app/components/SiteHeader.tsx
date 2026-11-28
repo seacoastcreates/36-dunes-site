@@ -41,6 +41,7 @@ export default function SiteHeader() {
           36&nbsp;DUNES
         </Link>
         <nav className="primary">
+          <a href="/products">Products</a>
           <a href="/services">Services</a>
           <Link href="/#work">Work</Link>
           <a href="/blog">Blog</a>
@@ -70,6 +71,7 @@ export default function SiteHeader() {
       <input type="checkbox" id="nav-toggle" />
       <div className="wrap mobile-menu">
         <SearchBox alwaysOpen />
+        <a href="/products">Products</a>
         <a href="/services">Services</a>
         <Link href="/#work">Work</Link>
         <a href="/blog">Blog</a>

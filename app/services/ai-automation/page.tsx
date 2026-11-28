@@ -7,7 +7,7 @@ import ServiceArt from "../../components/ServiceArt";
 export const metadata: Metadata = {
   title: "AI Automation for Businesses — 36 Dunes",
   description:
-    "AI-powered automation for the manual, repetitive parts of your operations — support triage, reporting, data entry. Built on intelligent systems, not brittle scripts.",
+    "AI automation for the manual, repetitive parts of your operations: support triage, reporting, data entry. Intelligent systems, not brittle scripts.",
   alternates: { canonical: "/services/ai-automation" },
 };
 
@@ -21,12 +21,22 @@ const jsonLd = {
     "AI-powered automation pipelines that replace manual, repetitive operational workflows with data-driven systems.",
 };
 
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://36dunes.com/services" },
+    { "@type": "ListItem", position: 3, name: "AI Automation", item: "https://36dunes.com/services/ai-automation" },
+  ],
+};
+
 export default function AiAutomationPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

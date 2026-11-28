@@ -7,7 +7,7 @@ import ServiceArt from "../../components/ServiceArt";
 export const metadata: Metadata = {
   title: "Custom AI Development — 36 Dunes",
   description:
-    "Custom AI development for businesses that need a model built around their own data, not a generic wrapper around someone else's API. Full-stack: model, pipeline, and the product it ships in.",
+    "Custom AI development for businesses that need a model built around their own data, not a wrapper on someone else's API. Model, pipeline, and product.",
   alternates: { canonical: "/services/custom-ai-development" },
 };
 
@@ -21,12 +21,22 @@ const jsonLd = {
     "Custom AI and machine learning model development, from data pipeline through production deployment, for businesses whose problem doesn't fit an off-the-shelf API.",
 };
 
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://36dunes.com/services" },
+    { "@type": "ListItem", position: 3, name: "Custom AI Development", item: "https://36dunes.com/services/custom-ai-development" },
+  ],
+};
+
 export default function CustomAiDevelopmentPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

@@ -7,7 +7,7 @@ import ServiceArt from "../../components/ServiceArt";
 export const metadata: Metadata = {
   title: "MLOps Consulting — 36 Dunes",
   description:
-    "MLOps consulting for models that need to survive contact with production — versioning, monitoring, retraining pipelines, and infrastructure that doesn't quietly rot after launch.",
+    "MLOps consulting for models that have to survive production: versioning, monitoring, retraining pipelines, and infrastructure that doesn't rot.",
   alternates: { canonical: "/services/mlops-consulting" },
 };
 
@@ -21,12 +21,22 @@ const jsonLd = {
     "MLOps consulting covering model versioning, monitoring, retraining pipelines, and production infrastructure for machine learning systems.",
 };
 
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://36dunes.com/services" },
+    { "@type": "ListItem", position: 3, name: "MLOps Consulting", item: "https://36dunes.com/services/mlops-consulting" },
+  ],
+};
+
 export default function MlopsConsultingPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

@@ -8,7 +8,7 @@ import PostLeadOffers from "../../components/PostLeadOffers";
 export const metadata: Metadata = {
   title: "Thanksgiving Travel by the Numbers, and Which Models Can Predict It — 36 Dunes",
   description:
-    "81.5 million travelers, the priciest Thanksgiving airfare in a decade, and the airports most likely to delay you. Plus an engineer's look at which predictive models actually work for holiday crowds, flight delays, and fares.",
+    "81.5 million travelers, the priciest Thanksgiving airfare in a decade, and which predictive models actually work for crowds, delays, and fares.",
   alternates: { canonical: "/blog/thanksgiving-travel-by-the-numbers" },
 };
 
@@ -17,10 +17,20 @@ const jsonLd = {
   "@type": "Article",
   headline: "Thanksgiving Travel by the Numbers, and Which Models Can Predict It",
   image: "https://36dunes.com/blog/thanksgiving-travel-by-the-numbers/thumb.jpg",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-11-25",
   mainEntityOfPage: "https://36dunes.com/blog/thanksgiving-travel-by-the-numbers",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Thanksgiving Travel by the Numbers, and Which Models Can Predict It", item: "https://36dunes.com/blog/thanksgiving-travel-by-the-numbers" },
+  ],
 };
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
@@ -36,7 +46,7 @@ export default function ThanksgivingTravelPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 

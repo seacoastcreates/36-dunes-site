@@ -9,7 +9,7 @@ import { products } from "../../lib/products";
 export const metadata: Metadata = {
   title: "Products: Prospect Radar — 36 Dunes",
   description:
-    "Prospect Radar researches every business in your territory, ranks each one by how likely it is to buy what you sell, and hands your team a call brief and a shared call log.",
+    "Prospect Radar researches every business in your territory, ranks each by how likely it is to buy, and gives your team a call brief and shared call log.",
   alternates: { canonical: "/products" },
 };
 

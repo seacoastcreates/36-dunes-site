@@ -8,7 +8,7 @@ import PostLeadOffers from "../../components/PostLeadOffers";
 export const metadata: Metadata = {
   title: "When to Build a Custom Model vs. Use an API — 36 Dunes",
   description:
-    "A practical decision framework for choosing between a foundation model API and a custom-trained model — cost, latency, data privacy, and the questions that actually settle it.",
+    "A practical framework for choosing between a foundation model API and a custom-trained model: cost, latency, data privacy, and what settles it.",
   alternates: { canonical: "/blog/custom-model-vs-api" },
 };
 
@@ -16,10 +16,20 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "When to Build a Custom Model vs. Use an API",
-  author: { "@type": "Organization", name: "36 Dunes" },
-  publisher: { "@type": "Organization", name: "36 Dunes" },
+  author: { "@type": "Person", name: "Kirby Robinson", url: "https://36dunes.com" },
+  publisher: { "@type": "Organization", "@id": "https://36dunes.com/#organization", name: "36 Dunes", url: "https://36dunes.com" },
   datePublished: "2026-09-14",
   mainEntityOfPage: "https://36dunes.com/blog/custom-model-vs-api",
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://36dunes.com" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://36dunes.com/blog" },
+    { "@type": "ListItem", position: 3, name: "When to Build a Custom Model vs. Use an API", item: "https://36dunes.com/blog/custom-model-vs-api" },
+  ],
 };
 
 export default function CustomModelVsApiPost() {
@@ -27,7 +37,7 @@ export default function CustomModelVsApiPost() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbLd]) }}
       />
       <SiteHeader />
 
