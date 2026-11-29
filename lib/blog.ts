@@ -15,6 +15,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "sentence-level-review-model",
+    title: "The Biggest Complaint My Review Model Couldn’t See",
+    excerpt:
+      "A review model scored value for money as negative twice in 1,284 mentions at a luxury resort. Read one sentence at a time, 57% of what guests said about price was negative. How I found the gap, the model I built to close it, and what it found on a property it had never seen.",
+    date: "2026-11-29",
+    dateDisplay: "November 29, 2026",
+    readTime: "8 min read",
+    tags: ["Build log", "Applied NLP"],
+    image: "/blog/sentence-level-review-model/thumb.jpg",
+    imageAlt: "A five-star review reading ‘The view is stunning, but for this price I expected more’, split into two tagged pieces: view, positive and value, negative",
+  },
+  {
     slug: "thanksgiving-travel-by-the-numbers",
     title: "Thanksgiving Travel by the Numbers, and Which Models Can Predict It",
     excerpt:
