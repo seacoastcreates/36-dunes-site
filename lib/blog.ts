@@ -15,6 +15,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "homepage-six-asks",
+    title: "My Homepage Asked Visitors for Six Different Things",
+    excerpt:
+      "I counted every button on my own homepage and found 13 of them, making six different asks. What I cut, what I kept, and a 20-minute audit you can run on your own site.",
+    date: "2026-12-01",
+    dateDisplay: "December 1, 2026",
+    readTime: "5 min read",
+    tags: ["Field notes", "Small business"],
+    image: "/blog/homepage-six-asks/thumb.jpg",
+    imageAlt: "Six dim outlined buttons with different labels on the left, an arrow, and a single gold button reading ‘Get 10 free leads’ on the right, on a dark background",
+  },
+  {
     slug: "sentence-level-review-model",
     title: "The Biggest Complaint My Review Model Couldn’t See",
     excerpt:
