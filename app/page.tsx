@@ -3,7 +3,6 @@ import Link from "next/link";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import ScrollReveal from "./components/ScrollReveal";
-import ContactForm from "./components/ContactForm";
 import ContactBubbles from "./components/ContactBubbles";
 import HeroContactForm from "./components/HeroContactForm";
 import BookCallButton from "./components/BookCallButton";
@@ -11,7 +10,7 @@ import BookCallButton from "./components/BookCallButton";
 export default function Home() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader leadsHref="#hero-name" />
 
       <main id="top">
         <section className="hero">
@@ -29,13 +28,14 @@ export default function Home() {
                 Delivered in days.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="#hero-name">
-                  Get 10 free leads
-                </a>
-                <BookCallButton source="hero" />
-                <Link className="btn btn-ghost" href="/work/call-list">
+                <Link className="back-link" href="/work/call-list">
                   See how it works →
                 </Link>
+                <BookCallButton
+                  source="hero"
+                  className="back-link"
+                  label="Or book a 15-min call →"
+                />
               </div>
             </div>
             <HeroContactForm />
@@ -121,9 +121,9 @@ export default function Home() {
                     <dd>Days, not weeks</dd>
                   </div>
                 </dl>
-                <Link className="btn btn-ghost case-cta" href="/work/call-list#get-a-list">
-                  Get a sample for my market →
-                </Link>
+                <a className="btn btn-ghost case-cta" href="#hero-name">
+                  Get 10 free leads →
+                </a>
               </div>
             </div>
 
@@ -184,7 +184,7 @@ export default function Home() {
                   </div>
                 </dl>
                 <a
-                  className="btn btn-ghost case-cta"
+                  className="back-link case-cta"
                   href="https://groundwork.36dunes.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -246,7 +246,7 @@ export default function Home() {
                   </div>
                 </dl>
                 <a
-                  className="btn btn-ghost case-cta"
+                  className="back-link case-cta"
                   href="https://photonester.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -475,41 +475,26 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="plain" id="checklist">
-          <div className="wrap">
-            <div className="article-callout lead-magnet-callout">
-              <div>
-                <div className="eyebrow">FREE RESOURCE</div>
-                <h3>Not ready to talk yet? Start with the AI Readiness Checklist.</h3>
-                <p>
-                  Eight questions that tell you whether your data is ready for
-                  a custom AI model, before you commit budget. No call required.
-                </p>
-              </div>
-              <Link className="btn btn-ghost" href="/resources/ai-readiness-checklist">
-                Get the checklist →
-              </Link>
-            </div>
-          </div>
-        </section>
-
         <section className="band" id="contact">
           <ContactBubbles />
           <div className="wrap contact-inner">
-            <div className="eyebrow">START A PROJECT</div>
-            <h2>Let&apos;s build something worth shipping.</h2>
+            <div className="eyebrow">START WITH A SAMPLE</div>
+            <h2>Get 10 free leads for your territory.</h2>
             <p className="lede">
-              Tell us what&apos;s slow, manual, or stuck in a spreadsheet.
-              We&apos;ll tell you honestly whether AI is the right tool for it —
-              and build it either way.
+              Tell us who you sell to and where. You&apos;ll get ten ranked,
+              researched businesses, each with a contact and a reason to call.
+              Free, no commitment, and we reply the same business day.
             </p>
-            <ContactForm />
             <div className="contact-actions">
-              <BookCallButton source="contact" className="btn btn-primary" />
-              <a className="btn btn-ghost" href="#top">
-                Back to top ↑
+              <a className="btn btn-primary" href="#hero-name">
+                Get 10 free leads
               </a>
+              <BookCallButton source="contact" className="back-link" label="Or book a 15-min call →" />
             </div>
+            <p className="contact-secondary">
+              Have a custom AI or software project instead?{" "}
+              <Link href="/rfp">Request a proposal →</Link>
+            </p>
             <div className="contact-meta">
               <span>
                 <strong>Location</strong> — York, Maine
@@ -520,6 +505,13 @@ export default function Home() {
               <span>
                 <strong>Phone</strong> —{" "}
                 <a href="tel:+18572094404">(857) 209-4404</a>
+              </span>
+              <span>
+                <strong>Email</strong> —{" "}
+                <a href="mailto:kirby@36dunes.com">kirby@36dunes.com</a>
+              </span>
+              <span>
+                <a href="#top">Back to top ↑</a>
               </span>
             </div>
           </div>

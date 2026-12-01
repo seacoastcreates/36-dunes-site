@@ -1,7 +1,15 @@
 import Link from "next/link";
 import SearchBox from "./SearchBox";
 
-export default function SiteHeader() {
+type Props = {
+  // Where "Get 10 free leads" points. The homepage passes its own hero form;
+  // every other page uses the form on the Call List page.
+  leadsHref?: string;
+};
+
+export default function SiteHeader({
+  leadsHref = "/work/call-list#get-a-list",
+}: Props) {
   return (
     <header>
       <div className="wrap header-row">
@@ -60,7 +68,7 @@ export default function SiteHeader() {
               />
             </svg>
           </a>
-          <a className="btn btn-primary" href="/work/call-list#get-a-list">
+          <a className="btn btn-primary" href={leadsHref}>
             Get 10 free leads
           </a>
         </div>
@@ -76,7 +84,7 @@ export default function SiteHeader() {
         <Link href="/#work">Work</Link>
         <a href="/blog">Blog</a>
         <Link href="/#approach">About</Link>
-        <a href="/work/call-list#get-a-list">Get 10 free leads</a>
+        <a href={leadsHref}>Get 10 free leads</a>
         <a href="/rfp">Request a proposal</a>
         <a href="tel:+18572094404">Call (857) 209-4404</a>
       </div>

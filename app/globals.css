@@ -261,9 +261,10 @@ nav.primary a:hover, nav.primary a:focus-visible { color: var(--text); }
 }
 .hero-actions {
   display: flex;
-  gap: 14px;
+  gap: 10px 24px;
   flex-wrap: wrap;
-  margin-top: 30px;
+  align-items: center;
+  margin-top: 26px;
 }
 .hero-scene { margin-top: 56px; }
 
@@ -438,6 +439,9 @@ section.plain { padding-block: 84px; }
 .contact-inner h2 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 18ch; }
 .contact-inner p.lede { color: var(--band-dim); font-size: 1.08rem; max-width: 52ch; margin-top: 18px; }
 .contact-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; align-items: center; }
+.contact-secondary { margin-top: 28px; color: var(--band-dim); font-size: 0.98rem; }
+.contact-secondary a { color: var(--band-text); text-underline-offset: 4px; }
+.contact-secondary a:hover, .contact-secondary a:focus-visible { color: var(--band-accent); }
 .contact-meta { margin-top: 40px; display: flex; gap: 28px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.82rem; color: var(--band-dim); }
 .contact-meta strong { color: var(--band-text); font-weight: 500; }
 .contact-meta a {
