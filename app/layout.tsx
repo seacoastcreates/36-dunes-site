@@ -102,6 +102,7 @@ const jsonLd = {
     "https://www.linkedin.com/company/36-dunes/",
     "https://www.instagram.com/36dunes/",
     "https://x.com/36Dunes",
+    "https://www.youtube.com/@36Dunes",
   ],
   email: "kirby@36dunes.com",
   telephone: "+1-857-209-4404",
