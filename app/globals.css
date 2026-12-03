@@ -554,6 +554,7 @@ footer {
 .footer-nav {
   display: grid;
   grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
   gap: 24px 72px;
   padding-bottom: 24px;
   margin-bottom: 24px;
@@ -576,7 +577,7 @@ footer {
   margin-bottom: 2px;
 }
 @media (max-width: 860px) {
-  .footer-nav { grid-template-columns: repeat(2, max-content); }
+  .footer-nav { grid-template-columns: repeat(2, max-content); justify-content: start; }
 }
 @media (max-width: 560px) {
   .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
