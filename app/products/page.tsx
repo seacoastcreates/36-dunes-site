@@ -4,12 +4,13 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import CallListForm from "../components/CallListForm";
 import FlowDiagram from "../components/FlowDiagram";
+import BookCallButton from "../components/BookCallButton";
 import { products } from "../../lib/products";
 
 export const metadata: Metadata = {
-  title: "Products: Prospect Radar — 36 Dunes",
+  title: "Products: Prospect Radar & Review Intelligence — 36 Dunes",
   description:
-    "Prospect Radar researches every business in your territory, ranks each by how likely it is to buy, and gives your team a call brief and shared call log.",
+    "Prospect Radar researches and ranks every business in your territory. Review Intelligence reads your public reviews sentence by sentence and scores each topic.",
   alternates: { canonical: "/products" },
 };
 
@@ -111,6 +112,40 @@ const quality = [
     title: "Honest about its limits",
     body: "Scores show relative fit, not purchase probability. Every list ships with a sources-and-accuracy page that says where each field came from and what to confirm on the call.",
   },
+];
+
+const reviewFeatures = [
+  {
+    title: "Scored by topic, not by star",
+    body: "Thirteen topics, from cleanliness and noise to value, check-in and speed of service. Each one gets its own share of negative, neutral and positive sentences.",
+  },
+  {
+    title: "Split by line of business",
+    body: "Rooms, dining, spa and events are different stays. The report separates them, so a slow kitchen doesn't hide behind a well-loved view.",
+  },
+  {
+    title: "The sentences behind each number",
+    body: "Every finding comes with what customers actually wrote, with the source and month, so your team can check it against what they hear on site.",
+  },
+  {
+    title: "Recent against everything before",
+    body: "The last twelve months are compared with the full record for every topic, and a topic with too few recent sentences is marked as too thin to call.",
+  },
+  {
+    title: "Nothing needed from you to start",
+    body: "The first report uses public reviews from Google, TripAdvisor and Yelp. No logins, no access to your systems and no staff time.",
+  },
+  {
+    title: "Honest about its limits",
+    body: "A share of sentences is not a share of customers. Each report ends with how it was made, how accurate the model is and where the data is thin.",
+  },
+];
+
+// Per-topic model, 888 held-out test sentences from the two training properties.
+const reviewAccuracy = [
+  { label: "Right topics found", detail: "Micro-F1 across 13 topics", value: 0.851 },
+  { label: "Right topic with the right sentiment", detail: "Micro-F1, topic and sentiment together", value: 0.78 },
+  { label: "Sentiment, on the topics it found", detail: "Accuracy", value: 0.916 },
 ];
 
 export default function ProductsPage() {
@@ -529,6 +564,288 @@ export default function ProductsPage() {
               it is, build you a sample.
             </p>
             <CallListForm />
+          </div>
+        </section>
+        {/* ---------- Review Intelligence ---------- */}
+        <section className="band product-hero" id="review-intelligence">
+          <div className="wrap">
+            <div className="product-hero-grid">
+              <div>
+                <div className="eyebrow">REVIEW INTELLIGENCE · CUSTOMER REVIEWS</div>
+                <h2>See what your reviews say that the star average hides.</h2>
+                <p className="lede">
+                  Review Intelligence collects every public review of your
+                  business, reads each one a sentence at a time, and scores
+                  how customers feel about each topic they mention. You get a
+                  report that ranks the sore subjects and shows which ones are
+                  getting worse.
+                </p>
+                <div className="contact-actions">
+                  <a className="btn btn-primary" href="#get-a-review-report">
+                    Ask about a report for your business
+                  </a>
+                  <a className="btn btn-ghost" href="#how-reviews-are-read">
+                    How the reviews are read
+                  </a>
+                </div>
+              </div>
+              <dl className="product-stats">
+                <div>
+                  <dt>Reviews read</dt>
+                  <dd>2,393</dd>
+                </div>
+                <div>
+                  <dt>Sentences scored</dt>
+                  <dd>12,223</dd>
+                </div>
+                <div>
+                  <dt>Topics tracked</dt>
+                  <dd>13</dd>
+                </div>
+                <div>
+                  <dt>Star average</dt>
+                  <dd>4.39</dd>
+                </div>
+              </dl>
+            </div>
+            <p className="product-stats-note">
+              From one report on a southern Maine oceanfront resort, built in
+              November 2026 from public reviews.
+            </p>
+            <figure className="browser-frame product-hero-shot">
+              <div className="browser-bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <code>Review Intelligence report</code>
+              </div>
+              <Image
+                src="/products/review-intelligence/trends.jpg"
+                alt="A Review Intelligence report section titled Is it still happening: cards comparing the share of negative sentences in the last 12 months with everything before. Weddings and events up 19 points, value and price up 13, room comfort and condition up 12, check-in and booking up 11, amenities up 7, and noise marked as too few recent sentences to call"
+                width={1920}
+                height={1460}
+                sizes="(max-width: 1120px) 100vw, 1072px"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <section className="plain product-features" id="review-report">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">WHAT THE REPORT SHOWS</div>
+                <h2>One number on Google. Thirteen topics underneath it.</h2>
+              </div>
+              <p>
+                The examples here are from a report on a resort that averages
+                4.39 stars across 2,393 reviews, shown without the
+                property&apos;s name.
+              </p>
+            </div>
+
+            <div className="feature-split">
+              <div>
+                <div className="eyebrow">TOPIC BY TOPIC</div>
+                <h3>The complaint inside the five-star review.</h3>
+                <p>
+                  Most review tools give a whole review one sentiment. A
+                  guest who loved the view and resented the resort fee counts
+                  as happy about both. Scored that way, this resort had 2
+                  negative mentions of value in 1,284.
+                </p>
+                <p>
+                  Read one sentence at a time, 74% of what guests wrote about
+                  value was negative, and 92% of what they wrote about the
+                  view and location was positive. Both are true of the same
+                  4.39 stars.
+                </p>
+                <ul className="feature-ticks">
+                  <li>A separate sentiment for each topic in a sentence</li>
+                  <li>Topics ranked by share of negative sentences</li>
+                  <li>Sentence counts shown, so small samples are visible</li>
+                </ul>
+              </div>
+              <figure className="browser-frame">
+                <div className="browser-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <code>Review Intelligence report</code>
+                </div>
+                <Image
+                  src="/products/review-intelligence/topics.jpg"
+                  alt="The Sentence by sentence section of a report: 12,223 sentences read, 69% name a specific topic, 13 topics tracked, and a bar for each topic split into negative, neutral and positive. Speed of service is 77% negative, value and price 74%, noise 70%, check-in and booking 65%, down to view and location at 5% negative and 92% positive"
+                  width={1920}
+                  height={2720}
+                  sizes="(max-width: 900px) 100vw, 560px"
+                />
+              </figure>
+            </div>
+
+            <div className="feature-split feature-split-flip">
+              <div>
+                <div className="eyebrow">OVER TIME</div>
+                <h3>See a slide while it is still a few tenths of a star.</h3>
+                <p>
+                  The report lays the rating out year by year and marks the
+                  sharpest move. This resort held near 4.4 for eight years,
+                  then fell from 4.43 to 4.12 in 2026.
+                </p>
+                <p>
+                  The topic comparison then says where the drop came from:
+                  which subjects turned in the last twelve months and which
+                  held steady.
+                </p>
+              </div>
+              <figure className="browser-frame">
+                <div className="browser-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <code>Review Intelligence report</code>
+                </div>
+                <Image
+                  src="/products/review-intelligence/years.jpg"
+                  alt="A line chart of average star rating per year from 2016 to 2026, steady between 4.34 and 4.51 from 2017 to 2025, then dropping to 4.12 in 2026, with a note that this is the sharpest single-year move"
+                  width={1920}
+                  height={1250}
+                  sizes="(max-width: 900px) 100vw, 480px"
+                />
+              </figure>
+            </div>
+
+            <div className="feature-grid">
+              {reviewFeatures.map((f) => (
+                <div className="feature-item" key={f.title}>
+                  <h3>{f.title}</h3>
+                  <p>{f.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="band" id="how-reviews-are-read">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">HOW THE REVIEWS ARE READ</div>
+                <h2>Five steps from public reviews to a ranked report.</h2>
+              </div>
+              <p>
+                The reading a manager would do with a free month, done on
+                every review the business has ever received.
+              </p>
+            </div>
+
+            <FlowDiagram
+              label="How Review Intelligence builds a report"
+              steps={[
+                {
+                  label: "Collect the reviews",
+                  detail: "Text, rating, date and source from Google, TripAdvisor and Yelp. Public reviews only.",
+                },
+                {
+                  label: "Split into sentences",
+                  detail: "2,393 reviews became 12,223 sentences, so each opinion is scored on its own.",
+                },
+                {
+                  label: "Score every topic",
+                  detail: "Our own model checks each sentence against 13 topics: absent, negative, neutral or positive.",
+                },
+                {
+                  label: "Roll up and compare",
+                  detail: "By topic, by line of business, by year, and the last 12 months against everything before.",
+                },
+                {
+                  label: "Write the report",
+                  detail: "Ranked findings with the sentences behind them, and a section on method and limits.",
+                },
+              ]}
+            />
+
+            <div className="weights">
+              <div>
+                <h3>A model we trained for this job</h3>
+                <p>
+                  The topic model is a fine-tuned DeBERTa that we trained on
+                  4,400 labeled sentences from hospitality reviews. The
+                  figures here are from 888 test sentences it never saw in
+                  training.
+                </p>
+                <p>
+                  On 200 sentences from a property it had never seen, it
+                  found the right topics at the same rate, and sentiment
+                  accuracy was 88%. The labels it learned from were written
+                  by an AI model following a labeling guide, not by a panel
+                  of human annotators, so these scores measure agreement
+                  with that labeling. The{" "}
+                  <a href="/blog/sentence-level-review-model">build log</a>{" "}
+                  has the full method.
+                </p>
+              </div>
+              <div className="chart-card weights-chart" role="img" aria-label="Topic model scores on 888 held-out test sentences: right topics found 85%, right topic with the right sentiment 78%, sentiment accuracy on topics found 92%">
+                <div className="chart-title">Topic model · 888 held-out test sentences</div>
+                {reviewAccuracy.map((a) => (
+                  <div className="bar-row" key={a.label}>
+                    <div className="bar-label-row">
+                      <span>{a.label}</span>
+                      <span className="rate">{Math.round(a.value * 100)}%</span>
+                    </div>
+                    <div className="bar-track">
+                      <div className="bar-fill" style={{ width: `${a.value * 100}%` }} />
+                    </div>
+                    <div className="bar-meta">{a.detail}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="plain" id="get-a-review-report">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">GET A REPORT</div>
+                <h2>Find out what your reviews say, topic by topic.</h2>
+              </div>
+              <p>
+                It works best for a business with a few hundred public
+                reviews or more. Hotels, inns, restaurants and event venues
+                are where the model was trained.
+              </p>
+            </div>
+            <div className="how-you-start review-start">
+              <div className="eyebrow">HOW IT STARTS</div>
+              <ol>
+                <li>
+                  <strong>Tell us the business.</strong> The name and where
+                  it is listed. We&apos;ll tell you honestly whether there are
+                  enough reviews to make a report worth building.
+                </li>
+                <li>
+                  <strong>Get the report.</strong> Every public review read,
+                  with the topics ranked and the sentences behind each
+                  finding.
+                </li>
+                <li>
+                  <strong>Keep it current.</strong> New reviews scored as
+                  they post, and a flag when a topic turns, so you see it in
+                  weeks and not at year end.
+                </li>
+              </ol>
+              <div className="contact-actions">
+                <a
+                  className="btn btn-primary"
+                  href="mailto:kirby@36dunes.com?subject=Review%20Intelligence%20report"
+                >
+                  Email us about a report
+                </a>
+                <BookCallButton source="products-review-intelligence" />
+              </div>
+            </div>
           </div>
         </section>
       </main>
