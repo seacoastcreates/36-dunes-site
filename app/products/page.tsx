@@ -4,7 +4,7 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import CallListForm from "../components/CallListForm";
 import FlowDiagram from "../components/FlowDiagram";
-import BookCallButton from "../components/BookCallButton";
+import ReviewReportForm from "../components/ReviewReportForm";
 import { products } from "../../lib/products";
 
 export const metadata: Metadata = {
@@ -831,20 +831,11 @@ export default function ProductsPage() {
                   finding.
                 </li>
                 <li>
-                  <strong>Keep it current.</strong> New reviews scored as
-                  they post, and a flag when a topic turns, so you see it in
-                  weeks and not at year end.
+                  <strong>Walk through it.</strong> A short call on what the
+                  report shows and which finding to act on first.
                 </li>
               </ol>
-              <div className="contact-actions">
-                <a
-                  className="btn btn-primary"
-                  href="mailto:kirby@36dunes.com?subject=Review%20Intelligence%20report"
-                >
-                  Email us about a report
-                </a>
-                <BookCallButton source="products-review-intelligence" />
-              </div>
+              <ReviewReportForm />
             </div>
           </div>
         </section>

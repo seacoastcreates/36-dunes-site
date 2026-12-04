@@ -15,6 +15,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "jobs-report-forecaster",
+    title: "My Jobs Report Model Missed This Morning’s Number by 121,000",
+    excerpt:
+      "I built a forecaster for the monthly US jobs report. It called 115,000 new jobs for November and the first print was a loss of 6,000. How the model is built, its record over 126 months of backtests, and what one bad morning does and doesn’t say about it.",
+    date: "2026-12-04",
+    dateDisplay: "December 4, 2026",
+    readTime: "7 min read",
+    tags: ["Build log", "Forecasting"],
+    image: "/blog/jobs-report-forecaster/thumb.jpg",
+    imageAlt: "A gold bar marking the model’s 80% range for November payrolls, 0k to 230k, with the forecast line at +115k and the actual first print, −6k, sitting just outside the bar’s left edge",
+  },
+  {
     slug: "homepage-six-asks",
     title: "My Homepage Asked Visitors for Six Different Things",
     excerpt:

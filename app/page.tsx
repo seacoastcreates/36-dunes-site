@@ -10,7 +10,7 @@ import BookCallButton from "./components/BookCallButton";
 export default function Home() {
   return (
     <>
-      <SiteHeader leadsHref="#hero-name" />
+      <SiteHeader />
 
       <main id="top">
         <section className="hero">
@@ -123,6 +123,62 @@ export default function Home() {
                 </dl>
                 <a className="btn btn-ghost case-cta" href="#hero-name">
                   Get 10 free leads →
+                </a>
+              </div>
+            </div>
+
+            <div className="case-card reveal" data-anim="">
+              <div>
+                <Image
+                  className="case-media"
+                  src="/products/review-intelligence/trends.jpg"
+                  alt="A Review Intelligence report panel comparing, topic by topic, the share of negative sentences in the last 12 months against everything before"
+                  style={{ objectPosition: "top" }}
+                  width={1920}
+                  height={1460}
+                  sizes="(max-width: 820px) 100vw, 560px"
+                />
+                <div className="eyebrow">PRODUCT — CUSTOMER REVIEWS</div>
+                <h3>Review Intelligence: a star average can&apos;t tell you which complaint is growing.</h3>
+                <p className="narrative">
+                  A business with thousands of public reviews usually knows
+                  its rating and little else. We trained a model to read
+                  reviews one sentence at a time and score each sentence by
+                  topic, so a five-star review that grumbles about the price
+                  still counts against the price. The report ranks the topics,
+                  shows how each has moved year by year, and keeps the
+                  sentences behind every finding. The first one covered 2,393
+                  reviews of a southern Maine oceanfront resort.
+                </p>
+                <a className="back-link case-read-more" href="/products#review-intelligence">
+                  See what the report shows →
+                </a>
+              </div>
+              <div className="case-side">
+                <dl className="spec-list">
+                  <div className="spec-row">
+                    <dt>Source</dt>
+                    <dd>Public reviews</dd>
+                  </div>
+                  <div className="spec-row">
+                    <dt>Unit</dt>
+                    <dd>One sentence at a time</dd>
+                  </div>
+                  <div className="spec-row">
+                    <dt>Topics</dt>
+                    <dd>13, each scored for sentiment</dd>
+                  </div>
+                  <div className="spec-row">
+                    <dt>First report</dt>
+                    <dd>2,393 reviews, 12,223 sentences</dd>
+                  </div>
+                  <div className="spec-row">
+                    <dt>Model</dt>
+                    <dd>Trained in-house for this job</dd>
+                  </div>
+                </dl>
+                <a className="btn btn-ghost case-cta" href="/products#get-a-review-report">
+                  Ask about a report →
                 </a>
               </div>
             </div>

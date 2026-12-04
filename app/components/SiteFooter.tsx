@@ -13,9 +13,10 @@ export default function SiteFooter() {
           <Link href="/#approach">About</Link>
         </div>
         <div className="footer-col">
-          <div className="footer-col-head">Leads for</div>
-          <Link href="/prospect-lists/dock-and-marine">Dock dealers</Link>
-          <Link href="/prospect-lists/electronic-components">Component brokers</Link>
+          <div className="footer-col-head">Products</div>
+          <Link href="/prospect-lists/dock-and-marine">Leads for dock dealers</Link>
+          <Link href="/prospect-lists/electronic-components">Leads for component brokers</Link>
+          <a href="/products#review-intelligence">Review Intelligence</a>
         </div>
         <div className="footer-col">
           <div className="footer-col-head">Other</div>
